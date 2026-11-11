@@ -10,96 +10,96 @@ Returns information about plugin status, current spell being cast, spell readine
 
 ## Members
 <!--dt-members-start-->
-### {{ renderMember(type='bool', name='Active') }}
+/// member | bool Active
+Return TRUE if plugin is loaded and you are in-game.
+///
 
-:   Return TRUE if plugin is loaded and you are in-game.
+/// member | spell Effect
+Returns the name of the spell being cast, or a NULL string if not casting.
+///
 
-### {{ renderMember(type='spell', name='Effect') }}
+/// member | bool Ready[X]
+Returns TRUE if ready to cast based on the parameter provided:
 
-:   Returns the name of the spell being cast, or a NULL string if not casting.
+**No parameter:**
+- `${Cast.Ready}` - Returns TRUE if ready to cast a spell, item or AA
 
-### {{ renderMember(type='bool', name='Ready', params='X') }}
+**Special parameters:**
+- `${Cast.Ready[M]}` - Returns TRUE if ready to memorize a spell
+- `${Cast.Ready[#]}` - Returns TRUE if gem # is ready to cast (where # is a gem number)
 
-:   Returns TRUE if ready to cast based on the parameter provided:
+**Name or ID parameters:**
+- `${Cast.Ready[<name or ID>]}` - Returns TRUE if the specified spell, item, gem, ID, AA, etc. is ready to cast
 
-    **No parameter:**
-    - `${Cast.Ready}` - Returns TRUE if ready to cast a spell, item or AA
+!!! note "Disambiguation"
+    Since spells and items can have the same IDs, and spells and AAs can have the same names, it's recommended to specify the type of cast (e.g., `gem#`, `item`, `alt`). See examples below for usage patterns.
+///
 
-    **Special parameters:**
-    - `${Cast.Ready[M]}` - Returns TRUE if ready to memorize a spell
-    - `${Cast.Ready[#]}` - Returns TRUE if gem # is ready to cast (where # is a gem number)
+/// member | string Result
+Returns a string containing the result of the `/casting` command.
 
-    **Name or ID parameters:**
-    - `${Cast.Ready[<name or ID>]}` - Returns TRUE if the specified spell, item, gem, ID, AA, etc. is ready to cast
-    
-    !!! note "Disambiguation"
-        Since spells and items can have the same IDs, and spells and AAs can have the same names, it's recommended to specify the type of cast (e.g., `gem#`, `item`, `alt`). See examples below for usage patterns.
+**Possible result values:**
 
-### {{ renderMember(type='string', name='Result') }}
+| Result | Description |
+|--------|-------------|
+| `CAST_ABORTED` | Casting Aborted (`/interrupt`) |
+| `CAST_CANCELLED` | Casting was aborted |
+| `CAST_CANNOTSEE` | Cannot see target |
+| `CAST_COLLAPSE` | Your Gate collapsed |
+| `CAST_COMPONENTS` | Missing Component |
+| `CAST_DISTRACTED` | You were distracted |
+| `CAST_FIZZLE` | Your cast fizzled |
+| `CAST_IMMUNE` | Target is immune the spell's effect |
+| `CAST_INTERRUPTED` | Casting was interrupted |
+| `CAST_INVISIBLE` | You are invisible |
+| `CAST_NOTARGET` | No target |
+| `CAST_NOTREADY` | Not ready to cast |
+| `CAST_OUTOFMANA` | Not enough mana to cast spell |
+| `CAST_OUTOFRANGE` | Target is out of range |
+| `CAST_OUTDOORS` | Spell not working here (on mount etc.) |
+| `CAST_PENDING` | Casting is in progress |
+| `CAST_RECOVER` | Spell is not ready |
+| `CAST_RESIST` | Cast was resisted |
+| `CAST_STANDING` | Not standing |
+| `CAST_STUNNED` | You are stunned |
+| `CAST_SUCCESS` | The cast was a success |
+| `CAST_TAKEHOLD` | The spell did not take hold |
+| `CAST_UNKNOWN` | Unknown Spell |
+///
 
-:   Returns a string containing the result of the `/casting` command.
+/// member | string Return
+Returns the result of the casting/memorize/interrupt request.
+///
 
-    **Possible result values:**
-    
-    | Result | Description |
-    |--------|-------------|
-    | `CAST_ABORTED` | Casting Aborted (`/interrupt`) |
-    | `CAST_CANCELLED` | Casting was aborted |
-    | `CAST_CANNOTSEE` | Cannot see target |
-    | `CAST_COLLAPSE` | Your Gate collapsed |
-    | `CAST_COMPONENTS` | Missing Component |
-    | `CAST_DISTRACTED` | You were distracted |
-    | `CAST_FIZZLE` | Your cast fizzled |
-    | `CAST_IMMUNE` | Target is immune the spell's effect |
-    | `CAST_INTERRUPTED` | Casting was interrupted |
-    | `CAST_INVISIBLE` | You are invisible |
-    | `CAST_NOTARGET` | No target |
-    | `CAST_NOTREADY` | Not ready to cast |
-    | `CAST_OUTOFMANA` | Not enough mana to cast spell |
-    | `CAST_OUTOFRANGE` | Target is out of range |
-    | `CAST_OUTDOORS` | Spell not working here (on mount etc.) |
-    | `CAST_PENDING` | Casting is in progress |
-    | `CAST_RECOVER` | Spell is not ready |
-    | `CAST_RESIST` | Cast was resisted |
-    | `CAST_STANDING` | Not standing |
-    | `CAST_STUNNED` | You are stunned |
-    | `CAST_SUCCESS` | The cast was a success |
-    | `CAST_TAKEHOLD` | The spell did not take hold |
-    | `CAST_UNKNOWN` | Unknown Spell |
+/// member | string Status
+Returns a string containing all the pending events. This string often contains multiple events (e.g., when `/casting` still has to immobilize you and then memorize the spell before it can cast).
 
-### {{ renderMember(type='string', name='Return') }}
+**Possible pending event codes:**
 
-:   Returns the result of the casting/memorize/interrupt request.
+| Code | Description |
+|------|-------------|
+| **I** | Idle and waiting for you |
+| **A** | Advpath pause |
+| **F** | Stick pause |
+| **S** | Immobilize in progress |
+| **M** | Memorize in progress |
+| **E** | Item swapped |
+| **D** | Ducking casting |
+| **T** | Targeting |
+| **C** | Spell casting in progress |
+///
 
-### {{ renderMember(type='string', name='Status') }}
+/// member | spell Stored
+Returns the last spell that was cast, or NULL if no spell has been cast.
+///
 
-:   Returns a string containing all the pending events. This string often contains multiple events (e.g., when `/casting` still has to immobilize you and then memorize the spell before it can cast).
+/// member | bool Taken
+Return TRUE if last spell cast didn't take hold on target.
+///
 
-    **Possible pending event codes:**
-    
-    | Code | Description |
-    |------|-------------|
-    | **I** | Idle and waiting for you |
-    | **A** | Advpath pause |
-    | **F** | Stick pause |
-    | **S** | Immobilize in progress |
-    | **M** | Memorize in progress |
-    | **E** | Item swapped |
-    | **D** | Ducking casting |
-    | **T** | Targeting |
-    | **C** | Spell casting in progress |
-
-### {{ renderMember(type='spell', name='Stored') }}
-
-:   Returns the last spell that was cast, or NULL if no spell has been cast.
-
-### {{ renderMember(type='bool', name='Taken') }}
-
-:   Return TRUE if last spell cast didn't take hold on target.
-
-### {{ renderMember(type='int', name='Timing') }}
-
-:   Returns the estimated number of miliseconds remaining until the spell finished casting.
+/// member | int Timing
+Returns the estimated number of miliseconds remaining until the spell finished casting.
+///
 
 <!--dt-members-end-->
 

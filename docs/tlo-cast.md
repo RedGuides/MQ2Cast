@@ -10,9 +10,9 @@ Shows if plugin is loaded, and holds the Cast datatype which is much more intere
 
 ## Forms
 <!--tlo-forms-start-->
-### {{ renderMember(type='bool', name='Cast') }}
-
-:   Return TRUE if plugin is loaded and you are in-game.
+/// member | bool Cast
+Return TRUE if plugin is loaded and you are in-game.
+///
 
 <!--tlo-forms-end-->
 
